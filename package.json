@@ -1,0 +1,9 @@
+{
+  "name": "gunluk-rutin-takipcisi",
+  "version": "1.0.0",
+  "description": "Günlük rutinlerini takip edebileceğin modern to-do list uygulaması",
+  "scripts": {
+    "dev": "npx -y live-server --port=3000 --no-browser",
+    "start": "npx -y live-server --port=3000"
+  }
+}
