@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Günlük rutinlerini ve görevlerini takip edebileceğin modern to-do list uygulaması.">
+    <title>Günlük Rutin Takipçisi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 id="app-title">📋 Günlük Rutinim</h1>
+                    <p class="header-subtitle" id="date-display"></p>
+                </div>
+                <div class="header-right">
+                    <div class="progress-ring-container" id="progress-ring-container">
+                        <svg class="progress-ring" width="64" height="64">
+                            <circle class="progress-ring__bg" cx="32" cy="32" r="26" />
+                            <circle class="progress-ring__fill" id="progress-circle" cx="32" cy="32" r="26" />
+                        </svg>
+                        <span class="progress-text" id="progress-text">0%</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="stats-bar" id="stats-bar">
+            <div class="stat-card">
+                <span class="stat-number" id="stat-total">0</span>
+                <span class="stat-label">Toplam</span>
+            </div>
+            <div class="stat-card stat-completed">
+                <span class="stat-number" id="stat-completed">0</span>
+                <span class="stat-label">Tamamlanan</span>
+            </div>
+            <div class="stat-card stat-pending">
+                <span class="stat-number" id="stat-pending">0</span>
+                <span class="stat-label">Bekleyen</span>
+            </div>
+            <div class="stat-card stat-high">
+                <span class="stat-number" id="stat-high">0</span>
+                <span class="stat-label">Yüksek Öncelik</span>
+            </div>
+        </section>
+
+        <!-- Add Task Form -->
+        <section class="add-task-section" id="add-task-section">
+            <form class="add-task-form" id="add-task-form">
+                <div class="form-row">
+                    <div class="input-group input-group-title">
+                        <input
+                            type="text"
+                            id="task-input"
+                            class="task-input"
+                            placeholder="Yeni görev ekle..."
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+                    <div class="input-group input-group-category">
+                        <select id="task-category" class="task-select">
+                            <option value="odevler">📚 Ödevler</option>
+                            <option value="konu-tekrari">🔄 Konu Tekrarı</option>
+                            <option value="projeler">🚀 Projeler</option>
+                            <option value="gunluk-rutinler">☀️ Günlük Rutinler</option>
+                        </select>
+                    </div>
+                    <div class="input-group input-group-priority">
+                        <select id="task-priority" class="task-select">
+                            <option value="orta">🟡 Orta</option>
+                            <option value="yuksek">🔴 Yüksek</option>
+                            <option value="dusuk">🟢 Düşük</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-add" id="btn-add">
+                        <span class="btn-add-icon">+</span>
+                        <span class="btn-add-text">Ekle</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Filter Tabs -->
+        <section class="filter-section" id="filter-section">
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all" id="filter-all">Tümü</button>
+                <button class="filter-btn" data-filter="odevler" id="filter-odevler">📚 Ödevler</button>
+                <button class="filter-btn" data-filter="konu-tekrari" id="filter-konu-tekrari">🔄 Konu Tekrarı</button>
+                <button class="filter-btn" data-filter="projeler" id="filter-projeler">🚀 Projeler</button>
+                <button class="filter-btn" data-filter="gunluk-rutinler" id="filter-gunluk-rutinler">☀️ Günlük Rutinler</button>
+            </div>
+            <div class="filter-status-tabs">
+                <button class="status-btn active" data-status="all" id="status-all">Hepsi</button>
+                <button class="status-btn" data-status="pending" id="status-pending">Bekleyen</button>
+                <button class="status-btn" data-status="completed" id="status-completed">Tamamlanan</button>
+            </div>
+        </section>
+
+        <!-- Task List -->
+        <section class="task-list-section">
+            <ul class="task-list" id="task-list">
+                <!-- Tasks rendered by JS -->
+            </ul>
+            <div class="empty-state" id="empty-state" style="display:none;">
+                <div class="empty-icon">📝</div>
+                <p class="empty-text">Henüz görev eklenmedi</p>
+                <p class="empty-subtext">Yukarıdaki formu kullanarak yeni görev ekleyebilirsin!</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
